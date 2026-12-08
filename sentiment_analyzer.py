@@ -1,20 +1,20 @@
-# Sentiment Analyzer
-# Project by: indraanusri
+# Install dependency with: pip install textblob
 
 from textblob import TextBlob
 
 def analyze_sentiment(text):
-    blob = TextBlob(text)
-    polarity = blob.sentiment.polarity
-    if polarity > 0.1:
-        return "Positive"
-    elif polarity < -0.1:
-        return "Negative"
+    polarity = TextBlob(text).sentiment.polarity
+    if polarity > 0:
+        result = "Positive"
+    elif polarity < 0:
+        result = "Negative"
     else:
-        return "Neutral"
+        result = "Neutral"
+    return polarity, result
 
-while True:
-    review = input("Enter your review: ")
-    if review.lower() == "exit":
-        break
-    print("Result:", analyze_sentiment(review))
+print("SENTIMENT ANALYZER")
+print("------------------")
+review = input("Enter a sentence or movie review: ")
+score, result = analyze_sentiment(review)
+print("\nSentiment Score:", round(score, 3))
+print("Result:", result)
